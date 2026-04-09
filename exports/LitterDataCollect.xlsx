@@ -1,0 +1,78 @@
+import openpyxl
+from openpyxl.styles import Font, PatternFill
+from datetime import datetime
+from geopy.distance import geodesic
+from typing import List, Dict, Tuple
+import json
+
+class LitterDataCollector:
+    def __init__(self, filepath: str, proximity_radius_meters: float = 50):
+        self.filepath = filepath
+        self.proximity_radius = proximity_radius_meters
+        self.workbook = openpyxl.Workbook()
+        self.sheet = self.workbook.active
+        self.sheet.title = "Litter Data"
+        self._setup_headers()
+        self.data_clusters = []
+    
+    def _setup_headers(self):
+        headers = ["Cluster ID", "Latitude", "Longitude", "Date", "Image Path", "Image Count", "Notes"]
+        self.sheet.append(headers)
+        header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+        header_font = Font(bold=True, color="FFFFFF")
+        for cell in self.sheet[1]:
+            cell.fill = header_fill
+            cell.font = header_font
+    
+    def add_data_point(self, latitude: float, longitude: float, image_path: str, 
+                       notes: str = "", date: str = None) -> int:
+        """Add a new data point and return cluster ID"""
+        if date is None:
+            date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        
+        cluster_id = self._find_or_create_cluster(latitude, longitude)
+        self.sheet.append([cluster_id, latitude, longitude, date, image_path, 1, notes])
+        return cluster_id
+    
+    def _find_or_create_cluster(self, lat: float, lon: float) -> int:
+        """Find existing cluster within radius or create new one"""
+        point = (lat, lon)
+        for cluster in self.data_clusters:
+            center = (cluster["center_lat"], cluster["center_lon"])
+            distance = geodesic(point, center).meters
+            if distance <= self.proximity_radius:
+                return cluster["id"]
+        
+        new_id = len(self.data_clusters) + 1
+        self.data_clusters.append({
+            "id": new_id,
+            "center_lat": lat,
+            "center_lon": lon,
+            "images": [{"path": "", "date": ""}]
+        })
+        return new_id
+    
+    def save(self):
+        """Save workbook"""
+        self.workbook.save(self.filepath)
+    
+    def get_cluster_images(self, cluster_id: int) -> List[Dict]:
+        """Get all images for a cluster sorted by date"""
+        images = []
+        for row in self.sheet.iter_rows(min_row=2, values_only=False):
+            if row[0].value == cluster_id:
+                images.append({
+                    "date": row[3].value,
+                    "path": row[4].value
+                })
+        return sorted(images, key=lambda x: x["date"])
+
+# Usage example:
+collector = LitterDataCollector(r"C:/Users/jadac/OneDrive - Oregon State University/Documents/GitHub/Litter_ElkoCounty/Litter_ElkoCounty/exports/LitterDataCollect.xlsx", proximity_radius_meters=50)
+
+# Add sample data points
+collector.add_data_point(40.8726, -115.7373, "images/litter_001.jpg", "Plastic bottle")
+collector.add_data_point(40.8727, -115.7374, "images/litter_002.jpg", "Aluminum can")
+collector.add_data_point(40.8750, -115.7400, "images/litter_003.jpg", "Different location")
+
+collector.save()

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Litter Elko County</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        #content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Litter Elko County</h1>
+    <div id="content">
+        <div id="map" style="height: 500px; margin-top: 20px;"></div>
+        <form id="litter-form" style="margin-top:20px; display:none;">
+            <h3>Report Litter Occurrence</h3>
+            <label>Latitude: <input type="text" id="lat-input" name="lat" readonly></label><br>
+            <label>Longitude: <input type="text" id="lng-input" name="lng" readonly></label><br>
+            <label>Type:
+                <select id="type-input" name="type" required>
+                    <option value="">Select type</option>
+                    <option value="Plastic">Plastic</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Glass">Glass</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Cigarette">Cigarette</option>
+                    <option value="Food Wrapper">Food Wrapper</option>
+                    <option value="Other">Other</option>
+                </select>
+            </label><br>
+            <label>Quantity: <input type="number" id="quantity-input" name="quantity" required></label><br>
+            <label>Notes: <input type="text" id="notes-input" name="notes"></label><br>
+            <label>Visuals: <input type="file" id="visuals-input" name="visuals" accept="image/*" capture="environment"></label><br>
+            <button type="submit">Submit</button>
+            <button type="button" id="cancel-form">Cancel</button>
+        </form>
+        <button id="export-excel-btn" style="margin-top:20px;">Send</button>
+    </div>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

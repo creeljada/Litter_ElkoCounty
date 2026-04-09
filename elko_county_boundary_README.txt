@@ -1,0 +1,1 @@
+{"note": "Download the US Counties GeoJSON from https://eric.clst.org/tech/usgeojson/ (or directly from https://eric.clst.org/assets/wiki/uploads/Stuff/gz_2010_us_050_500k.json), then extract the Elko County feature (FIPS: 32007) for best accuracy. For now, this placeholder reminds you to replace the current boundary file with the accurate one."}

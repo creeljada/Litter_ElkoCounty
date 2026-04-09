@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Elko County" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-116.4366, 40.4406],
+          [-114.0415, 40.4406],
+          [-114.0415, 41.9836],
+          [-116.4366, 41.9836],
+          [-116.4366, 40.4406]
+        ]]
+      }
+    }
+  ]
+}
